@@ -1,0 +1,30 @@
+variable "subscription_id" {
+  type    = string
+  default = "f2245188-8947-4af1-893d-f53a30cca284" # AzSubTheseApps
+}
+
+variable "name" {
+  type    = string
+  default = "archon"
+}
+
+variable "env" {
+  type    = string
+  default = "dev"
+}
+
+variable "location" {
+  type    = string
+  default = "eastus2"
+}
+
+variable "admin_login" {
+  type    = string
+  default = "jeff@theseapps.net"
+}
+
+# One free-offer DB each; max 10 per subscription.
+variable "databases" {
+  type    = list(string)
+  default = ["archon"]
+}
