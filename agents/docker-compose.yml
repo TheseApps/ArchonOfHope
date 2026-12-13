@@ -8,6 +8,10 @@ services:
     tmpfs: [/tmp]
     volumes:
       - archon-data:/data      # bus, heartbeats, ledger, logs
+      - ${FRANK_SHARED:-./shared}:/shared:ro   # common local resource (read-only to agents)
+    networks: [frank]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # reach Ollama / Model Runner on the host
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     mem_limit: 512m
@@ -15,7 +19,11 @@ services:
     pids_limit: 100
     # environment:
     #   ARCHON_OFFLINE: "1"    # uncomment to force default data
-    # network_mode: none       # uncomment to cut off the internet entirely
+    # network_mode: none       # cut off the internet entirely (also remove `networks:`)
 
 volumes:
   archon-data:
+
+networks:
+  frank:
+    name: frank               # shared by every Frank/Archon compose project
