@@ -30,8 +30,9 @@ variable "databases" {
 }
 
 # Azure restricts new SQL servers in some busy regions (e.g. eastus2).
+# eastus2 and westus2 refused (Dec 2026); centralus works for AzSubTheseApps.
 # If you get "ProvisioningDisabled", try another: .\up.ps1 -SqlLocation westus3
 variable "sql_location" {
   type    = string
-  default = "westus2"
+  default = "centralus"
 }

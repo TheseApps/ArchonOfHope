@@ -73,6 +73,15 @@ resource "azurerm_storage_container" "c" {
   container_access_type = "private"
 }
 
+data "azurerm_client_config" "me" {}
+
+# Lets your az login upload/download outputs (no storage keys).
+resource "azurerm_role_assignment" "me_blob" {
+  scope                = azurerm_storage_account.data.id
+  role_definition_name = "Storage Blob Data Contributor"
+  principal_id         = data.azurerm_client_config.me.object_id
+}
+
 # Azure-side guard: nothing in this group can be deleted until the lock is removed.
 resource "azurerm_management_lock" "keep" {
   name       = "do-not-delete"

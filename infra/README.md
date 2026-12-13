@@ -8,6 +8,7 @@ Create, use, destroy relational data (with foreign keys) on the **AzSubTheseApps
 ## Use
 | Do | Command |
 |---|---|
+| **One shot: build, run jobs, save outputs, delete the rest** | `.\scripts\go.ps1` |
 | Build everything | `.\scripts\up.ps1` |
 | Apply new schema files | `.\scripts\migrate.ps1` |
 | Roll schema back to N | `.\scripts\migrate.ps1 -Down -To N` |
