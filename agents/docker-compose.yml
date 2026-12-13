@@ -1,0 +1,21 @@
+services:
+  archon:
+    build: .
+    image: archon-agents
+    container_name: archon
+    restart: "no"              # never auto-restart; a human decides
+    read_only: true            # code and OS can't be modified
+    tmpfs: [/tmp]
+    volumes:
+      - archon-data:/data      # bus, heartbeats, ledger, logs
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 100
+    # environment:
+    #   ARCHON_OFFLINE: "1"    # uncomment to force default data
+    # network_mode: none       # uncomment to cut off the internet entirely
+
+volumes:
+  archon-data:

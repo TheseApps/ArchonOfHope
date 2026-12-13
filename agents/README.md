@@ -18,6 +18,28 @@ python run.py verify           # check the audit ledger is untampered
 
 `ARCHON_OFFLINE=1` forces default data for every app.
 
+## Docker (recommended: no Python version issues)
+
+Install Docker Desktop. Then from this folder:
+
+```
+docker compose up -d --build                # start all apps in the background
+docker compose logs -f                      # watch
+docker compose exec archon python run.py status
+docker compose stop                         # hard kill switch, from outside the agents' reach
+docker compose run --rm archon resume       # clear a STOP left by sentinel or `run.py stop`
+docker compose down                         # remove container (data volume kept; add -v to wipe)
+```
+
+Inside the container:
+
+- Python is pinned to 3.13.
+- The agents run as an unprivileged user.
+- Code is read-only.
+- Memory, CPU and process counts are capped, and the container never restarts itself.
+- Runtime data lives in the `archon-data` volume.
+- To cut off the internet, uncomment `network_mode: none` in `docker-compose.yml`.
+
 ## Apps
 
 | App | Role |
