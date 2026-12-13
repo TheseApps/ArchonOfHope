@@ -1,0 +1,15 @@
+{
+  "_comment": "Single source of truth. Agents may read this; none may write it. Sentinel halts everything if it changes while running.",
+  "apps": {
+    "sentinel":  { "role": "Watchdog. Enforces budgets, kill switches, integrity. Only a human can resume.", "interval_sec": 10,  "net": false, "max_msgs_per_cycle": 20 },
+    "ledger":    { "role": "Append-only, hash-chained audit log of every bus message.",                       "interval_sec": 15,  "net": false, "max_msgs_per_cycle": 2 },
+    "herald":    { "role": "Writes a human-readable status digest (var/digest.md).",                          "interval_sec": 30,  "net": false, "max_msgs_per_cycle": 2 },
+    "scout":     { "role": "Probes whether live data is reachable; publishes online/offline.",                "interval_sec": 120, "net": true,  "hosts": ["api.sunrise-sunset.org"], "max_msgs_per_cycle": 2 },
+    "suncycles": { "role": "Sun/day-length cycles. Live API when available, local calculation otherwise.",   "interval_sec": 300, "net": true,  "hosts": ["api.sunrise-sunset.org"], "max_msgs_per_cycle": 3 },
+    "tacsman":   { "role": "TODO: define.",                                                                    "interval_sec": 60,  "net": false, "max_msgs_per_cycle": 3 },
+    "iop":       { "role": "TODO: define (industrial-organizational psychology).",                            "interval_sec": 60,  "net": false, "max_msgs_per_cycle": 3 },
+    "taparks":   { "role": "TODO: define.",                                                                    "interval_sec": 60,  "net": false, "max_msgs_per_cycle": 3 },
+    "infraup":   { "role": "TODO: define.",                                                                    "interval_sec": 60,  "net": false, "max_msgs_per_cycle": 3 },
+    "arvr":      { "role": "TODO: define.",                                                                    "interval_sec": 60,  "net": false, "max_msgs_per_cycle": 3 }
+  }
+}
