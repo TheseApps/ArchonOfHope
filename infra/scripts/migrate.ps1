@@ -20,7 +20,7 @@ function Sql([string]$q, [string]$file) {
   if ($file) { $a += @("-i", $file) } else { $a += @("-Q", "SET NOCOUNT ON; $q") }
   $out = & sqlcmd @a
   if ($LASTEXITCODE -ne 0) { throw "sqlcmd failed: $out" }
-  $out
+  $out | ForEach-Object { "$_".Trim() } | Where-Object { $_ }
 }
 
 Sql "IF OBJECT_ID('dbo.SchemaVersion') IS NULL CREATE TABLE dbo.SchemaVersion (Version INT PRIMARY KEY, Name NVARCHAR(200) NOT NULL, AppliedUtc DATETIME2(3) NOT NULL DEFAULT SYSUTCDATETIME());" | Out-Null
