@@ -1,0 +1,7 @@
+# Terraform: provider binaries (huge) and local state (machine-specific)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+# keep .terraform.lock.hcl committed
