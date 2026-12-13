@@ -1,5 +1,7 @@
-# Create (or update) everything: Azure resources, then schema.
-# .\up.ps1 -SqlLocation westus3   (if a region refuses new SQL servers)
+# Create or reconcile everything. Safe to re-run: Terraform adds what's missing,
+# updates what drifted, and leaves what matches alone.
+#   .\up.ps1                         # durable tier, then rebuildable tier, then schema
+#   .\up.ps1 -SqlLocation westus3    # if a region refuses new SQL servers
 param([string]$SqlLocation)
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
@@ -9,9 +11,20 @@ if ($missing) {
   throw "Missing: $($missing.Key -join ', '). Run: winget install $($missing.Value -join ' ') ; then open a NEW PowerShell window and az login"
 }
 az account set --subscription f2245188-8947-4af1-893d-f53a30cca284
-terraform -chdir="$root/terraform" init -upgrade
+
+function Apply([string]$dir, [string[]]$extra) {
+  terraform -chdir="$root/$dir" init -upgrade
+  if ($LASTEXITCODE -ne 0) { throw "terraform init failed in $dir" }
+  terraform -chdir="$root/$dir" apply @extra
+  if ($LASTEXITCODE -ne 0) { throw "terraform apply failed in $dir" }
+}
+
+Write-Host "`n== Durable tier (outputs storage) ==" -ForegroundColor Cyan
+Apply "terraform-data" @()
+
+Write-Host "`n== Rebuildable tier (SQL) ==" -ForegroundColor Cyan
 $tfArgs = @()
 if ($SqlLocation) { $tfArgs += "-var=sql_location=$SqlLocation" }
-terraform -chdir="$root/terraform" apply @tfArgs
-if ($LASTEXITCODE -ne 0) { throw "terraform apply failed" }
+Apply "terraform" $tfArgs
+
 & "$PSScriptRoot/migrate.ps1"

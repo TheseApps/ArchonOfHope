@@ -18,8 +18,11 @@ Create, use, destroy relational data (with foreign keys) on the **AzSubTheseApps
 - New schema: add `sql/up/0002_x.sql` **and** `sql/down/0002_x.sql`.
 - More databases: add names to `databases` in `terraform/variables.tf` (free offer: max 10).
 
+See [DESIGN.md](DESIGN.md) for the rules.
+
 ## Layout
-- `terraform/` — resource group, SQL server (Entra-only login, no passwords), free-offer DB(s), firewall for this machine.
+- `terraform-data/` — durable tier: cheap storage for process outputs, own resource group, delete-locked.
+- `terraform/` — rebuildable tier: resource group, SQL server (Entra-only login, no passwords), free-offer DB(s), firewall for this machine.
 - `sql/up`, `sql/down` — numbered, paired migrations. State in `dbo.SchemaVersion`.
 - `scripts/` — PowerShell wrappers.
 

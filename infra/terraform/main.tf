@@ -29,7 +29,7 @@ resource "azurerm_resource_group" "rg" {
 
 # Entra-only auth: no SQL passwords anywhere. The signed-in user is admin.
 resource "azurerm_mssql_server" "sql" {
-  name                = "sql-${var.name}-${var.env}-${substr(md5(data.azurerm_client_config.me.subscription_id), 0, 6)}"
+  name                = "sql-${var.name}-${var.env}-${var.sql_location}-${substr(md5(data.azurerm_client_config.me.subscription_id), 0, 6)}"
   resource_group_name = azurerm_resource_group.rg.name
   location            = var.sql_location
   version             = "12.0"
