@@ -31,7 +31,7 @@ resource "azurerm_resource_group" "rg" {
 resource "azurerm_mssql_server" "sql" {
   name                = "sql-${var.name}-${var.env}-${substr(md5(data.azurerm_client_config.me.subscription_id), 0, 6)}"
   resource_group_name = azurerm_resource_group.rg.name
-  location            = azurerm_resource_group.rg.location
+  location            = var.sql_location
   version             = "12.0"
   minimum_tls_version = "1.2"
 
@@ -66,7 +66,7 @@ resource "azapi_resource" "db" {
   type      = "Microsoft.Sql/servers/databases@2023-08-01-preview"
   name      = each.value
   parent_id = azurerm_mssql_server.sql.id
-  location  = azurerm_resource_group.rg.location
+  location  = var.sql_location
 
   body = {
     sku = { name = "GP_S_Gen5_2", tier = "GeneralPurpose" }

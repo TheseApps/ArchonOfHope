@@ -28,3 +28,10 @@ variable "databases" {
   type    = list(string)
   default = ["archon"]
 }
+
+# Azure restricts new SQL servers in some busy regions (e.g. eastus2).
+# If you get "ProvisioningDisabled", try another: .\up.ps1 -SqlLocation westus3
+variable "sql_location" {
+  type    = string
+  default = "westus2"
+}
