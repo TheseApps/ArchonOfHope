@@ -22,6 +22,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <PackageReference Include="Markdig" Version="0.38.0" />
+    <PackageReference Include="CommunityToolkit.Maui.Camera" Version="4.0.0" />
   </ItemGroup>
 
   <!-- Bundle /content so the app works offline on first launch.

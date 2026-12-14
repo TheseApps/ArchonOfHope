@@ -2,7 +2,8 @@ using System.Text.Json;
 
 namespace ArchonOfHope.Services;
 
-public record Screen(string Id, string Title, string Page, string? Subtitle);
+/// <summary>Kind: "doc" (default, markdown page) or "prompter" (selfie camera + cards).</summary>
+public record Screen(string Id, string Title, string Page, string? Subtitle, string? Kind = null);
 public record Manifest(string Title, int Version, List<Screen> Screens);
 
 /// <summary>

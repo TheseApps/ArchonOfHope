@@ -5,6 +5,8 @@
   <key>LSRequiresIPhoneOS</key><true/>
   <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
   <key>UIRequiredDeviceCapabilities</key><array><string>arm64</string></array>
+  <key>NSCameraUsageDescription</key><string>Record yourself while reading your cards.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Record your voice with the video.</string>
   <key>UISupportedInterfaceOrientations</key>
   <array>
     <string>UIInterfaceOrientationPortrait</string>
