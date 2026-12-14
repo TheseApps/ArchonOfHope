@@ -31,7 +31,10 @@ public class HomePage : ContentPage
             if (e.CurrentSelection.FirstOrDefault() is Screen s)
             {
                 _list.SelectedItem = null;
-                await Navigation.PushAsync(new DocPage(_content, s.Page, s.Title));
+                Page page = s.Kind == "prompter"
+                    ? new PrompterPage(_content, s.Page, s.Title)
+                    : new DocPage(_content, s.Page, s.Title);
+                await Navigation.PushAsync(page);
             }
         };
 

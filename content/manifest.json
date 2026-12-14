@@ -4,6 +4,7 @@
   "screens": [
     { "id": "welcome",  "title": "Welcome",  "subtitle": "Start here",          "page": "pages/welcome.md" },
     { "id": "glossary", "title": "Glossary", "subtitle": "Every term, linked",  "page": "pages/glossary.md" },
-    { "id": "roadmap",  "title": "Roadmap",  "subtitle": "What we're building", "page": "pages/roadmap.md" }
+    { "id": "roadmap",  "title": "Roadmap",  "subtitle": "What we're building", "page": "pages/roadmap.md" },
+    { "id": "prompter", "title": "Prompter", "subtitle": "Camera + one card at a time", "page": "prompter/rant-01.md", "kind": "prompter" }
   ]
 }

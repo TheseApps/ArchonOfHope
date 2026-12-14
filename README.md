@@ -10,6 +10,7 @@ A .NET MAUI app with a fixed shell. Every screen it shows comes from `/content`.
 - `content/manifest.json`: the list of screens
 - `content/pages/*.md`: screen content
 - `content/terms/*.md`: glossary. `[[Term Name]]` links to `terms/term-name.md`
+- `content/prompter/*.md`: prompter cards, split by `---` lines. `//` lines are private notes. A manifest screen with `"kind": "prompter"` opens the selfie camera with one card at a time (tap right/left or Next/Prev, REC to record, then save via the share sheet).
 
 The app loads the live copy from GitHub. If that fails, it uses the last copy saved on the device, and then the copy bundled in the app.
 
